@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor Disp as Dispatcher
+  participant UI as AgenticApprovalSection
+  participant API as /api/agentic
+  participant LG as LangGraph StateGraph
+  participant PG as PostgreSQL 16
+  LG->>PG: interrupt(review_request) saved
+  Disp->>UI: Open Dispatcher Approvals
+  UI->>API: GET /workflows/{tid}/approval
+  API->>PG: aget_state(tid)
+  API-->>UI: review_request (PENDING_APPROVAL)
+  Disp->>UI: Submit APPROVE/MODIFY/REJECT/HOLD + reason
+  UI->>API: POST /workflows/{tid}/decision
+  API->>LG: Command(resume=decision_record)
+  LG->>PG: Save APPROVED/MODIFIED/REJECTED/HELD

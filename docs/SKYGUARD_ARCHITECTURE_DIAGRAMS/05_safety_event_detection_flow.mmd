@@ -1,0 +1,11 @@
+flowchart TD
+  A["Aircraft Telemetry / Failure / Weather Finding"] --> B["SafetyEngine Rule Evaluation"]
+  B --> C{"Rule Triggered?"}
+  C -->|No| D["No Event (Nominal)"]
+  C -->|Yes| E{"Active Dedup Key Exists?"}
+  E -->|Yes| F["Suppress Duplicate"]
+  E -->|No| G["Create SafetyEvent (sev-hex)"]
+  G --> H["diversion_service.handle_safety_event"]
+  G -. non-blocking .-> I["should_trigger_diversion Gate"]
+  I -->|Eligible HIGH/CRITICAL| J["AgenticSupervisorService.process_event"]
+  I -->|INFO/LOW/Ineligible| K["Exit: Zero Investigation"]

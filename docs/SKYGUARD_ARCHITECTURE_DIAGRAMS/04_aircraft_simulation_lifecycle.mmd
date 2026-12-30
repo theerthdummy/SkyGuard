@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> CREATED
+  CREATED --> RUNNING: start()
+  RUNNING --> PAUSED: pause()
+  PAUSED --> RUNNING: resume()
+  RUNNING --> STOPPED: stop()
+  PAUSED --> STOPPED: stop()
+  RUNNING --> CREATED: reset() [new run_id]
+  PAUSED --> CREATED: reset() [new run_id]
+  STOPPED --> CREATED: reset() [new run_id]
+  note right of RUNNING: step(dt_sim_seconds)
+Position, Heading, Fuel,
+Altitude, Phase, Failure physics

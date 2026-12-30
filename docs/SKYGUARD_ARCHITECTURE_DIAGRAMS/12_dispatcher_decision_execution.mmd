@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Disp as Dispatcher
+  participant API as /api/agentic
+  participant SVC as AgenticSupervisorService
+  participant SIM as SimulationManager
+  participant AUD as skyguard_agentic_audit.db
+  Disp->>API: POST /workflows/{tid}/decision (MODIFY)
+  API->>SVC: Acquire per-thread asyncio.Lock
+  SVC->>SVC: Validate candidate & run_id
+  SVC->>AUD: append_audit(MODIFY -> MODIFIED)
+  Note over Disp,SIM: Separate explicit action required
+  Disp->>API: POST /workflows/{tid}/execute
+  API->>SVC: Verify APPROVED/MODIFIED + live run_id + aircraft
+  SVC->>SIM: divert_aircraft(sim_id, ac_id, alt)
+  SIM-->>SVC: Updated destination & route
+  SVC->>AUD: save_execution_record + append_audit(EXECUTED)

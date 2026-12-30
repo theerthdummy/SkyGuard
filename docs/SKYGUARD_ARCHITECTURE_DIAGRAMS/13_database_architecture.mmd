@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph PG["PostgreSQL 16 (Docker Volume: skyguard_postgres_data)"]
+    PGT["skyguard_checkpoints
+(LangGraph durable threads & interrupts)"]
+  end
+  subgraph SQ["10 SQLite WAL Databases (data/)"]
+    S1["skyguard_airports.db (86,601 airports, 49,959 runways)"]
+    S2["skyguard_agentic_audit.db (append-only audit & exec)"]
+    S3["skyguard_dispatch.db (Phase 5 decisions)"]
+    S4["skyguard_diversion.db (Phase 9 analyses)"]
+    S5["skyguard_monitoring.db (454 events)"]
+    S6["skyguard_tracks.db (1,693 track points)"]
+    S7["skyguard_weather.db (METAR/advisories)"]
+    S8["skyguard_fleet.db (fleet configs)"]
+    S9["skyguard_flight_plans.db (saved plans)"]
+    S10["skyguard_historical_imports.db (Trino imports)"]
+  end

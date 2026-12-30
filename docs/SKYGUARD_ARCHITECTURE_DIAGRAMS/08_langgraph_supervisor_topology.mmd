@@ -1,0 +1,11 @@
+flowchart TD
+  ST(["START"]) --> M["monitor_node"]
+  M --> TR["triage_router"]
+  TR -->|"Nominal / LOW / Stale"| END1(["END"])
+  TR -->|"Qualifying HIGH/CRITICAL"| W["weather_notam_agent"]
+  TR -->|"Qualifying HIGH/CRITICAL"| A["alternate_planner_agent"]
+  W --> MG["merge_investigation_results"]
+  A --> MG
+  MG --> H["human_approval_gate
+[native interrupt()]"]
+  H -->|"Command(resume=decision)"| END2(["END"])

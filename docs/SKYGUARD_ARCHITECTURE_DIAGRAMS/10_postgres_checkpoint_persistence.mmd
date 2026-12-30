@@ -1,0 +1,15 @@
+sequenceDiagram
+  participant FastAPI as FastAPI Lifespan
+  participant Pool as PostgresPoolManager
+  participant Saver as AsyncPostgresSaver
+  participant PG as PostgreSQL 16 (Docker)
+  FastAPI->>Pool: open() [SelectorEventLoop on Win]
+  Pool->>PG: SELECT 1 readiness check
+  PG-->>Pool: OK
+  FastAPI->>Saver: await saver.setup()
+  Saver->>PG: Create checkpoint tables idempotently
+  Note over Saver,PG: During qualifying workflow:
+  Saver->>PG: Persist thread_id state + interrupt()
+  Note over FastAPI,PG: Backend restarts cleanly
+  FastAPI->>Saver: aget_state(thread_id)
+  PG-->>Saver: Exact PENDING_APPROVAL state recovered

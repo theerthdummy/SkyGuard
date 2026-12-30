@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph Routes["app/api/routes (20 modules)"]
+    R1["simulations / aircraft / navigation / performance"]
+    R2["airports / traffic / weather / historical"]
+    R3["safety / diversion / dispatch / agentic"]
+    R4["fleet / flight_plans / conditions / monitoring / replay"]
+  end
+  subgraph Core["Domain Services"]
+    S1["simulation/engine.py & failure_catalog.py"]
+    S2["aviation/geo.py, fuel_engine.py, navigation_engine.py"]
+    S3["safety/engine.py"]
+    S4["weather/service.py & layers.py"]
+    S5["diversion/orchestrator.py"]
+    S6["agentic/service.py, graph.py, nodes.py"]
+    S7["fleet/identification.py & specification_service.py"]
+  end
+  subgraph Repo["Repositories"]
+    D1["10 SQLite WAL Repos"]
+    D2["PostgresPoolManager + AsyncPostgresSaver"]
+  end
+  Routes --> Core
+  Core --> Repo

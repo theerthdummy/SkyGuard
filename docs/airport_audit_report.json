@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-25T16:12:07.060287+00:00",
+  "source_file": "D:\\Projects\\SkyGuard\\data\\airports\\airports.csv",
+  "database_file": "D:\\Projects\\SkyGuard\\data\\skyguard_airports.db",
+  "totals": {
+    "source_total_records": 86601,
+    "source_valid_records": 86601,
+    "db_total_records": 86601,
+    "rejected_missing_id": 0,
+    "rejected_duplicate": 0,
+    "rejected_invalid_coord": 0,
+    "db_invalid_coordinates": 0,
+    "missing_in_db_count": 0,
+    "extra_in_db_count": 0,
+    "runways_total": 49959,
+    "runways_with_geometry": 18694,
+    "runways_missing_geometry": 31265,
+    "world_zoom_large_airports_eligible": 1170,
+    "world_zoom_large_airports_in_db": 1170,
+    "discrepancy_countries": 0
+  },
+  "by_continent": [
+    {
+      "continent": "AF",
+      "source_count": 4269,
+      "db_count": 4269,
+      "discrepancy": 0
+    },
+    {
+      "continent": "AN",
+      "source_count": 46,
+      "db_count": 46,
+      "discrepancy": 0
+    },
+    {
+      "continent": "AS",
+      "source_count": 12863,
+      "db_count": 12863,
+      "discrepancy": 0
+    },
+    {
+      "continent": "EU",
+      "source_count": 12660,
+      "db_count": 12660,
+      "discrepancy": 0
+    },
+    {
+      "continent": "NA",
+      "source_count": 39999,
+      "db_count": 39999,
+      "discrepancy": 0
+    },
+    {
+      "continent": "OC",
+      "source_count": 4256,
+      "db_count": 4256,
+      "discrepancy": 0
+    },
+    {
+      "continent": "SA",
+      "source_count": 12508,
+      "db_count": 12508,
+      "discrepancy": 0
+    }
+  ],
+  "by_type": {
+    "small_airport": 42787,
+    "heliport": 23395,
+    "closed": 13790,
+    "medium_airport": 4116,
+    "seaplane_base": 1281,
+    "large_airport": 1170,
+    "balloonport": 62
+  },
+  "missing_idents_sample": [],
+  "unresolved_discrepancies": 0
+}

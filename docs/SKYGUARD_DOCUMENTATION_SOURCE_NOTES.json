@@ -1,0 +1,727 @@
+{
+  "routes": {
+    "backend\\app\\api\\routes\\agentic.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "GET",
+        "path": "/workflows"
+      },
+      {
+        "method": "GET",
+        "path": "/workflows/{thread_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/workflows/{thread_id}/approval"
+      },
+      {
+        "method": "POST",
+        "path": "/workflows/{thread_id}/decision"
+      },
+      {
+        "method": "POST",
+        "path": "/workflows/{thread_id}/execute"
+      },
+      {
+        "method": "GET",
+        "path": "/workflows/{thread_id}/history"
+      }
+    ],
+    "backend\\app\\api\\routes\\aircraft.py": [
+      {
+        "method": "POST",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": "/{aircraft_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/{aircraft_id}/state"
+      },
+      {
+        "method": "DELETE",
+        "path": "/{aircraft_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/{aircraft_id}/fuel"
+      },
+      {
+        "method": "POST",
+        "path": "/{aircraft_id}/fuel/calculate"
+      },
+      {
+        "method": "GET",
+        "path": "/{aircraft_id}/performance"
+      }
+    ],
+    "backend\\app\\api\\routes\\airports.py": [
+      {
+        "method": "GET",
+        "path": "/dataset/stats"
+      },
+      {
+        "method": "GET",
+        "path": "/dataset/coverage"
+      },
+      {
+        "method": "GET",
+        "path": "/map"
+      },
+      {
+        "method": "GET",
+        "path": "/nearby"
+      },
+      {
+        "method": "GET",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": "/{ident}/runways"
+      },
+      {
+        "method": "GET",
+        "path": "/{ident}/statistics"
+      },
+      {
+        "method": "GET",
+        "path": "/{ident}"
+      }
+    ],
+    "backend\\app\\api\\routes\\aviation.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "GET",
+        "path": "/traffic"
+      },
+      {
+        "method": "GET",
+        "path": "/weather/metar"
+      },
+      {
+        "method": "GET",
+        "path": "/weather/taf"
+      },
+      {
+        "method": "GET",
+        "path": "/weather/sigmets"
+      },
+      {
+        "method": "GET",
+        "path": "/airports"
+      },
+      {
+        "method": "GET",
+        "path": "/airports/{identifier}"
+      },
+      {
+        "method": "GET",
+        "path": "/airports/{identifier}/nearby"
+      }
+    ],
+    "backend\\app\\api\\routes\\conditions.py": [
+      {
+        "method": "GET",
+        "path": "/failures/catalogue"
+      },
+      {
+        "method": "POST",
+        "path": "/failures/interpret"
+      },
+      {
+        "method": "POST",
+        "path": "/interpret"
+      },
+      {
+        "method": "POST",
+        "path": "/interpret/confirm"
+      },
+      {
+        "method": "GET",
+        "path": "/randomized/failures"
+      },
+      {
+        "method": "PUT",
+        "path": "/randomized/failures"
+      },
+      {
+        "method": "GET",
+        "path": "/environment/catalogue"
+      },
+      {
+        "method": "GET",
+        "path": "/environment/events"
+      },
+      {
+        "method": "POST",
+        "path": "/environment/events"
+      },
+      {
+        "method": "POST",
+        "path": "/environment/events/{event_id}/resolve"
+      },
+      {
+        "method": "GET",
+        "path": "/randomized/environment"
+      },
+      {
+        "method": "PUT",
+        "path": "/randomized/environment"
+      }
+    ],
+    "backend\\app\\api\\routes\\decision_support.py": [
+      {
+        "method": "POST",
+        "path": "/assess/{aircraft_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations"
+      },
+      {
+        "method": "GET",
+        "path": "/recommendations/{recommendation_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/recommendations/{recommendation_id}/status"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}/summary"
+      }
+    ],
+    "backend\\app\\api\\routes\\dispatch.py": [
+      {
+        "method": "GET",
+        "path": "/summary"
+      },
+      {
+        "method": "POST",
+        "path": "/decisions"
+      },
+      {
+        "method": "GET",
+        "path": "/decisions"
+      },
+      {
+        "method": "GET",
+        "path": "/decisions/{decision_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/decisions/{decision_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/decisions/{decision_id}/history"
+      }
+    ],
+    "backend\\app\\api\\routes\\diversion.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "GET",
+        "path": "/analyses"
+      },
+      {
+        "method": "GET",
+        "path": "/analyses/{analysis_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/analyses/{analysis_id}/candidates"
+      },
+      {
+        "method": "POST",
+        "path": "/analyses/{analysis_id}/reassess"
+      },
+      {
+        "method": "PATCH",
+        "path": "/analyses/{analysis_id}/decision"
+      },
+      {
+        "method": "POST",
+        "path": "/analyses/{analysis_id}/execute"
+      }
+    ],
+    "backend\\app\\api\\routes\\fleet.py": [
+      {
+        "method": "GET",
+        "path": "/summary"
+      },
+      {
+        "method": "GET",
+        "path": "/catalogue"
+      },
+      {
+        "method": "GET",
+        "path": "/catalogue/{catalogue_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/identify-model"
+      },
+      {
+        "method": "POST",
+        "path": "/specifications/lookup"
+      },
+      {
+        "method": "POST",
+        "path": "/validate"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/aircraft"
+      },
+      {
+        "method": "PATCH",
+        "path": "/aircraft/{aircraft_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/aircraft/{aircraft_id}/duplicate"
+      },
+      {
+        "method": "DELETE",
+        "path": "/aircraft/{aircraft_id}"
+      }
+    ],
+    "backend\\app\\api\\routes\\flight_plans.py": [
+      {
+        "method": "POST",
+        "path": "/validate"
+      },
+      {
+        "method": "GET",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": "/{plan_id}"
+      },
+      {
+        "method": "POST",
+        "path": ""
+      },
+      {
+        "method": "PATCH",
+        "path": "/{plan_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/{plan_id}/duplicate"
+      },
+      {
+        "method": "DELETE",
+        "path": "/{plan_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/{plan_id}/launch-simulation"
+      }
+    ],
+    "backend\\app\\api\\routes\\health.py": [
+      {
+        "method": "GET",
+        "path": "/health"
+      },
+      {
+        "method": "GET",
+        "path": "/health/checkpoints"
+      }
+    ],
+    "backend\\app\\api\\routes\\historical.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "POST",
+        "path": "/query/preview"
+      },
+      {
+        "method": "POST",
+        "path": "/import"
+      },
+      {
+        "method": "GET",
+        "path": "/imports"
+      },
+      {
+        "method": "GET",
+        "path": "/imports/{import_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/flights"
+      },
+      {
+        "method": "GET",
+        "path": "/flights/{flight_id}/track"
+      }
+    ],
+    "backend\\app\\api\\routes\\monitoring.py": [
+      {
+        "method": "GET",
+        "path": "/summary"
+      },
+      {
+        "method": "GET",
+        "path": "/events"
+      },
+      {
+        "method": "GET",
+        "path": "/active-events"
+      },
+      {
+        "method": "GET",
+        "path": "/events/{event_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}/timeline"
+      }
+    ],
+    "backend\\app\\api\\routes\\navigation.py": [
+      {
+        "method": "POST",
+        "path": "/routes"
+      },
+      {
+        "method": "GET",
+        "path": "/routes/{route_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/routes/{route_id}/summary"
+      },
+      {
+        "method": "POST",
+        "path": "/calculate-distance"
+      },
+      {
+        "method": "POST",
+        "path": "/calculate-bearing"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}"
+      }
+    ],
+    "backend\\app\\api\\routes\\performance.py": [
+      {
+        "method": "GET",
+        "path": "/aircraft-types"
+      },
+      {
+        "method": "POST",
+        "path": "/aircraft-types"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft-types/{aircraft_type}"
+      }
+    ],
+    "backend\\app\\api\\routes\\replay.py": [
+      {
+        "method": "GET",
+        "path": "/availability"
+      },
+      {
+        "method": "GET",
+        "path": "/flights"
+      },
+      {
+        "method": "GET",
+        "path": "/flights/{aircraft_id}/summary"
+      },
+      {
+        "method": "GET",
+        "path": "/flights/{aircraft_id}/track"
+      },
+      {
+        "method": "GET",
+        "path": "/flights/{aircraft_id}/events"
+      },
+      {
+        "method": "POST",
+        "path": "/session/load"
+      },
+      {
+        "method": "GET",
+        "path": "/session"
+      },
+      {
+        "method": "POST",
+        "path": "/session/seek"
+      },
+      {
+        "method": "PATCH",
+        "path": "/session/speed"
+      },
+      {
+        "method": "POST",
+        "path": "/session/{action}"
+      }
+    ],
+    "backend\\app\\api\\routes\\safety.py": [
+      {
+        "method": "GET",
+        "path": "/rules"
+      },
+      {
+        "method": "POST",
+        "path": "/assess"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{aircraft_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/events"
+      },
+      {
+        "method": "GET",
+        "path": "/events/{event_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/events/{event_id}/status"
+      }
+    ],
+    "backend\\app\\api\\routes\\simulations.py": [
+      {
+        "method": "POST",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": ""
+      },
+      {
+        "method": "GET",
+        "path": "/{simulation_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/start"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/pause"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/resume"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/stop"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/reset"
+      },
+      {
+        "method": "PATCH",
+        "path": "/{simulation_id}/speed"
+      },
+      {
+        "method": "GET",
+        "path": "/{simulation_id}/events"
+      },
+      {
+        "method": "GET",
+        "path": "/failures/catalog"
+      },
+      {
+        "method": "POST",
+        "path": "/{simulation_id}/aircraft/{aircraft_id}/failure"
+      },
+      {
+        "method": "DELETE",
+        "path": "/{simulation_id}/aircraft/{aircraft_id}/failure"
+      }
+    ],
+    "backend\\app\\api\\routes\\traffic.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "GET",
+        "path": "/live"
+      },
+      {
+        "method": "GET",
+        "path": "/viewport"
+      },
+      {
+        "method": "GET",
+        "path": "/aircraft/{icao24}"
+      }
+    ],
+    "backend\\app\\api\\routes\\weather.py": [
+      {
+        "method": "GET",
+        "path": "/status"
+      },
+      {
+        "method": "GET",
+        "path": "/metar/{station_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/taf/{station_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/advisories"
+      },
+      {
+        "method": "GET",
+        "path": "/airport/{airport_ident}"
+      },
+      {
+        "method": "POST",
+        "path": "/route-assessment"
+      },
+      {
+        "method": "GET",
+        "path": "/historical/{station_id}"
+      },
+      {
+        "method": "GET",
+        "path": "/layers"
+      },
+      {
+        "method": "GET",
+        "path": "/layers/{layer_id}/status"
+      },
+      {
+        "method": "GET",
+        "path": "/precipitation"
+      },
+      {
+        "method": "GET",
+        "path": "/wind"
+      },
+      {
+        "method": "GET",
+        "path": "/clouds"
+      },
+      {
+        "method": "GET",
+        "path": "/temperature"
+      }
+    ],
+    "backend\\app\\api\\websocket\\simulation_ws.py": [
+      {
+        "method": "WEBSOCKET",
+        "path": "/ws/simulations/{simulation_id}"
+      }
+    ]
+  },
+  "sqlite_databases": {
+    "skyguard_agentic_audit.db": {
+      "size_bytes": 28672,
+      "tables": {
+        "agentic_audit_log": 7,
+        "agentic_workflow_executions": 2
+      }
+    },
+    "skyguard_airports.db": {
+      "size_bytes": 40919040,
+      "tables": {
+        "airport_frequencies": 30427,
+        "airports": 86601,
+        "countries": 249,
+        "ingestion_runs": 1,
+        "navaids": 11008,
+        "regions": 3989,
+        "runways": 49959
+      }
+    },
+    "skyguard_dispatch.db": {
+      "size_bytes": 61440,
+      "tables": {
+        "dispatch_decision_history": 87,
+        "dispatch_decisions": 46
+      }
+    },
+    "skyguard_diversion.db": {
+      "size_bytes": 860160,
+      "tables": {
+        "diversion_analyses": 64,
+        "diversion_history": 83
+      }
+    },
+    "skyguard_fleet.db": {
+      "size_bytes": 36864,
+      "tables": {
+        "fleet_aircraft": 0
+      }
+    },
+    "skyguard_flight_plans.db": {
+      "size_bytes": 28672,
+      "tables": {
+        "flight_plans": 0
+      }
+    },
+    "skyguard_historical_imports.db": {
+      "size_bytes": 20480,
+      "tables": {
+        "historical_imports": 0
+      }
+    },
+    "skyguard_monitoring.db": {
+      "size_bytes": 286720,
+      "tables": {
+        "operational_events": 454
+      }
+    },
+    "skyguard_tracks.db": {
+      "size_bytes": 921600,
+      "tables": {
+        "aircraft_track_points": 1693
+      }
+    },
+    "skyguard_weather.db": {
+      "size_bytes": 217088,
+      "tables": {
+        "weather_advisories": 123,
+        "weather_observations": 9
+      }
+    }
+  },
+  "total_route_decorators": 152
+}

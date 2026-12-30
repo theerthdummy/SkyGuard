@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor User as Dispatcher
+  participant UI as React UI / Axios
+  participant WS as useSimulationSocket
+  participant API as FastAPI Backend
+  participant SIM as SimulationManager
+  participant LG as AgenticSupervisor + Postgres
+  User->>UI: Start SG302 / Inject Failure
+  UI->>API: POST /api/simulations/...
+  API->>SIM: Update authoritative state
+  API-->>UI: 200 OK JSON snapshot
+  loop Every ~0.5s
+    WS<<-->>API: WS /ws/simulations/sim-sg302
+  end
+  SIM->>LG: SafetyEngine qualifying event (non-blocking)
+  LG->>LG: Pause at native interrupt()
+  User->>UI: Open Dispatcher Approvals
+  UI->>API: GET /api/agentic/workflows
+  API-->>UI: PENDING_APPROVAL payload

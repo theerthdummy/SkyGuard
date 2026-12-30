@@ -1,0 +1,18 @@
+flowchart LR
+  A["1. Monitor Flight
+(SG302 VOHS->VIDP)"] --> B{"2. Safety Event?"}
+  B -->|No| A
+  B -->|Yes HIGH/CRIT| C["3. LangGraph Trigger
+(dedup + run_id)"]
+  C --> D["4. Parallel Investigation
+(Weather ‖ Alternates)"]
+  D --> E["5. Native interrupt()
+(Postgres Checkpoint)"]
+  E --> F["6. Dispatcher Decision
+(APPROVE/MODIFY/REJECT/HOLD)"]
+  F -->|REJECT/HOLD| G["7a. Audit & Stop
+(Route Unchanged)"]
+  F -->|APPROVE/MODIFY| H["7b. Explicit Execute
+(Re-verify run_id)"]
+  H --> I["8. SimulationManager
+Diversion & Reset Safe"]

@@ -1,0 +1,15 @@
+flowchart LR
+  AWC["AviationWeather.gov
+METAR / TAF / SIGMET / AIRMET"] --> NORM["normalizer.py
+(preserve None)"]
+  NORM --> FRESH["freshness.py
+FRESH/AGING/STALE/UNAVAILABLE"]
+  FRESH --> CACHE["TTLCache (120s)"]
+  CACHE --> REPO["skyguard_weather.db"]
+  CACHE --> RA["route_analyzer.py
+Polygon Intersection"]
+  RA --> SAF["SafetyEngine Findings"]
+  RV["RainViewer Public Radar
+XYZ PNG (max zoom 7)"] --> LYR["weather/layers.py"]
+  CACHE --> LYR
+  LYR --> MAP["SkyGuardMap (5 Independent Layers)"]

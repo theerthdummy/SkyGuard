@@ -1,0 +1,19 @@
+flowchart TD
+  T["Qualifying SafetyEvent"] --> CF["find_candidates
+OurAirports DB (radius_nm)"]
+  CF --> EV["evaluate_candidate
+(Runway, Distance, Fuel, Weather)"]
+  EV --> RP["Relative Position
+AHEAD / ABEAM / BEHIND"]
+  EV --> SC["Suitability Check
+SUITABLE / CONDITIONALLY_SUITABLE /
+INSUFFICIENT_DATA / UNSUITABLE"]
+  SC --> RK["rank_candidates
+Deterministic Heuristic Score"]
+  RK --> PV["collect_provenance
+(REAL / SIMULATED / UNKNOWN)"]
+  PV --> OUT{"Any Feasible Candidate?"}
+  OUT -->|No| INS["INSUFFICIENT_DATA
+(No Airport Recommended)"]
+  OUT -->|Yes| RDY["READY_FOR_REVIEW
+(Dispatcher Approval Required)"]

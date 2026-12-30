@@ -1,0 +1,11 @@
+flowchart LR
+  TR["triage_router
+(INVESTIGATE)"] --> W["weather_notam_agent
+(async AWC + NOTAM=UNKNOWN)"]
+  TR --> A["alternate_planner_agent
+(asyncio.to_thread diversion)"]
+  W -->|"Annotated reducers:
+_merge_dicts (timestamps)
+_merge_provenance
+_merge_lists_append (errors)"| MG["merge_investigation_results"]
+  A --> MG

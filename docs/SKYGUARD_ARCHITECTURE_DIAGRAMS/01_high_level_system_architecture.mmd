@@ -1,0 +1,50 @@
+flowchart TB
+  subgraph Client["Frontend (React 19 + Vite + MapLibre GL JS)"]
+    UI["MapWorkspace + Floating Toolbars"]
+    MAP["SkyGuardMap (Single WebGL Canvas)"]
+    Panels["Weather / Fleet / Planner / Safety / Diversion / Approvals"]
+  end
+  subgraph API["Backend (FastAPI + Uvicorn + SelectorEventLoop)"]
+    REST["20 REST Routers (152 Endpoints)"]
+    WS["WebSocket /ws/simulations/{id}"]
+  end
+  subgraph Engines["Deterministic Aviation Engines"]
+    SIM["SimulationManager & Physics"]
+    NAV["NavigationEngine & Fuel Engine"]
+    SAF["SafetyEngine"]
+    WX["WeatherIntelligenceService"]
+    DIV["DiversionService"]
+  end
+  subgraph Agentic["LangGraph Orchestration"]
+    SUP["AgenticSupervisorService"]
+    GR["StateGraph + interrupt() + resume"]
+  end
+  subgraph Storage["Persistence Layer"]
+    SQ["10 SQLite WAL Databases"]
+    PG["PostgreSQL 16 (AsyncPostgresSaver)"]
+  end
+  subgraph Ext["External Providers"]
+    AWC["AviationWeather.gov"]
+    RV["RainViewer Radar"]
+    OA["OurAirports CSV"]
+    WK["Wikipedia API"]
+    OS["OpenSky (Unconfigured)"]
+  end
+  UI --> REST
+  MAP <--> WS
+  Panels --> REST
+  REST --> Engines
+  REST --> SUP
+  SIM --> SAF
+  SAF --> DIV
+  SAF -. non-blocking .-> SUP
+  SUP --> GR
+  GR --> WX
+  GR --> DIV
+  GR --> PG
+  Engines --> SQ
+  WX --> AWC
+  WX --> RV
+  DIV --> OA
+  REST --> WK
+  REST -. env-gated .-> OS
