@@ -29,6 +29,7 @@ from app.api.routes.historical import router as historical_router
 from app.api.routes.monitoring import router as monitoring_router
 from app.api.routes.navigation import router as navigation_router
 from app.api.routes.performance import router as performance_router
+from app.api.routes.recovery import router as recovery_router
 from app.api.routes.replay import router as replay_router
 from app.api.routes.replay import track_recorder
 from app.api.routes.safety import router as safety_router
@@ -143,6 +144,7 @@ def create_app() -> FastAPI:
     application.include_router(aircraft_router, prefix="/api/aircraft")
     application.include_router(navigation_router, prefix="/api/navigation")
     application.include_router(performance_router, prefix="/api/performance")
+    application.include_router(recovery_router, prefix="/api/recovery")
     application.include_router(safety_router, prefix="/api/safety")
     application.include_router(simulations_router, prefix="/api/simulations")
     application.include_router(decision_support_router, prefix="/api/decision-support")

@@ -1,0 +1,11 @@
+{
+  "environment": "Local Windows 11 / Python 3.12.14 / MemorySaver (in-process)",
+  "sim_tick_avg_ms_100_runs": 0.252,
+  "recovery_sqlite_wal_list_avg_ms_20_runs": 1.125,
+  "langgraph_qualifying_to_interrupt_ms": 23.06,
+  "langgraph_nominal_to_end_ms": 4.1,
+  "scenario_matrix_summary": {
+    "PASS": 77,
+    "FAIL": 0
+  }
+}

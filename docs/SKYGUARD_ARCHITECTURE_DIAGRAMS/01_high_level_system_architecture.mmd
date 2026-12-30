@@ -20,7 +20,7 @@ flowchart TB
     GR["StateGraph + interrupt() + resume"]
   end
   subgraph Storage["Persistence Layer"]
-    SQ["10 SQLite WAL Databases"]
+    SQ["11 SQLite WAL Databases"]
     PG["PostgreSQL 16 (AsyncPostgresSaver)"]
   end
   subgraph Ext["External Providers"]

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Flame, Search, Sparkles } from 'lucide-react'
 import { FloatingPanel } from '../common/FloatingPanel'
+import { RecoverableConditionsSection } from './RecoverableConditionsSection'
 import {
   clearAircraftFailures,
   confirmInterpretedEvent,
@@ -115,9 +116,10 @@ export function FailuresConditionsPanel({ onClose, backendOnline, activeSimulati
     >
       <div className="space-y-2 text-[10px]">
         {/* Section Tabs */}
-        <div className="grid grid-cols-4 gap-1 font-mono text-[8px]">
+        <div className="grid grid-cols-5 gap-1 font-mono text-[7px]">
           {[
             ['failures', 'Failures'],
+            ['recovery', 'Recovery'],
             ['interpreter', 'Interpret'],
             ['random', 'Random'],
             ['env', 'Env'],
@@ -150,6 +152,10 @@ export function FailuresConditionsPanel({ onClose, backendOnline, activeSimulati
           <div className="rounded-sm border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[9px] text-emerald-300">
             {notice}
           </div>
+        )}
+
+        {tab === 'recovery' && (
+          <RecoverableConditionsSection activeSimulation={activeSimulation} />
         )}
 
         {tab === 'failures' && (

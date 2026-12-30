@@ -612,4 +612,78 @@ export async function getAgenticHistory(threadId) {
   return response.data
 }
 
+export async function getRecoverableCatalogue() {
+  const response = await apiClient.get('/api/recovery/catalogue')
+  return response.data
+}
+
+export async function injectRecoverableFailure(payload) {
+  const response = await apiClient.post('/api/recovery/inject', payload)
+  return response.data
+}
+
+export async function listRecoverableConditions() {
+  const response = await apiClient.get('/api/recovery/conditions')
+  return response.data
+}
+
+export async function requestRecoverableResolution(conditionId) {
+  const response = await apiClient.post(
+    `/api/recovery/conditions/${encodeURIComponent(conditionId)}/request-resolution`
+  )
+  return response.data
+}
+
+export async function approveRecoverableAction(conditionId, payload = {}) {
+  const response = await apiClient.post(
+    `/api/recovery/conditions/${encodeURIComponent(conditionId)}/approve`,
+    payload
+  )
+  return response.data
+}
+
+export async function rejectRecoverableAction(conditionId, payload) {
+  const response = await apiClient.post(
+    `/api/recovery/conditions/${encodeURIComponent(conditionId)}/reject`,
+    payload
+  )
+  return response.data
+}
+
+export async function executeRecoverableAction(conditionId, payload = {}) {
+  const response = await apiClient.post(
+    `/api/recovery/conditions/${encodeURIComponent(conditionId)}/execute`,
+    payload
+  )
+  return response.data
+}
+
+export async function escalateRecoverableCondition(conditionId, payload) {
+  const response = await apiClient.post(
+    `/api/recovery/conditions/${encodeURIComponent(conditionId)}/escalate`,
+    payload
+  )
+  return response.data
+}
+
+export async function getComprehensiveCatalogue(params = {}) {
+  const response = await apiClient.get('/api/recovery/catalogue/comprehensive', { params })
+  return response.data
+}
+
+export async function injectComprehensiveScenario(payload) {
+  const response = await apiClient.post('/api/recovery/scenarios/inject', payload)
+  return response.data
+}
+
+export async function listRecoveryIncidents() {
+  const response = await apiClient.get('/api/recovery/incidents')
+  return response.data
+}
+
+export async function getRecoveryPlatformStats() {
+  const response = await apiClient.get('/api/recovery/stats')
+  return response.data
+}
+
 export { API_BASE_URL }
